@@ -1,529 +1,181 @@
 # Workflow de Planejamento — Projeto Vanguarda
 
-> Documento que descreve o processo de planejamento e preparação de projetos antes do desenvolvimento.
-> Este workflow transforma uma ideia bruta em um backlog estruturado e pronto para execução.
+> Processo que transforma uma ideia bruta em um backlog estruturado e pronto para execucao.
+> Complementa o `WORKFLOW-DEVELOPMENT.md` (que cobre do backlog ao deploy).
 
 ---
 
-## Visão Geral
+## Visao Geral
 
-O workflow de planejamento é composto por **4 fases sequenciais** + **1 quality gate**, executadas por agentes especializados. Cada fase produz um artefato que alimenta a próxima, garantindo rastreabilidade e qualidade.
+O workflow e composto por **3 fases sequenciais + 1 quality gate**, executadas por agentes especializados. Cada fase produz um artefato que alimenta a proxima, garantindo rastreabilidade.
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#475569', 'lineColor': '#94a3b8', 'secondaryColor': '#0f172a', 'tertiaryColor': '#334155', 'background': '#020617', 'mainBkg': '#1e293b', 'nodeBorder': '#475569', 'clusterBkg': '#0f172a', 'clusterBorder': '#334155', 'titleColor': '#f8fafc', 'edgeLabelBackground': '#1e293b'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#475569', 'lineColor': '#94a3b8', 'clusterBkg': '#0f172a', 'clusterBorder': '#334155'}}}%%
 
 flowchart TD
-    START([🎯 Nova ideia de projeto]) --> CHECK{Briefing\nexiste?}
+    START([Nova ideia de projeto]) --> P1
 
-    CHECK -->|Não| PHASE1
-    CHECK -->|Sim| PHASE2
-
-    subgraph PHASE1 [" 📋 FASE 1 — Discovery "]
-        direction TB
-        BA[Briefing Agent]
-        BA -->|Perguntas guiadas| USER((Usuário))
-        USER -->|Respostas| BA
-        BA --> BRIEF[📄 BRIEFING.md]
+    subgraph P1 [" FASE 1 — Discovery "]
+        BA[Agente briefing] --> BRIEF[docs/BRIEFING.md]
     end
 
-    subgraph PHASE2 [" 📐 FASE 2 — Definição "]
-        direction TB
-        PM1[Product Manager Agent]
-        PM1 --> PRD[📄 PRD.md]
+    subgraph P2 [" FASE 2 — Definicao "]
+        PM[Agente pm] --> PRD[docs/PRD.md]
     end
 
-    subgraph PHASE3 [" 🔨 FASE 3 — Decomposição "]
-        direction TB
-        SM[Scrum Master Agent]
-        SM --> BACKLOG[📄 BACKLOG.md]
+    subgraph P3 [" FASE 3 — Decomposicao "]
+        SM[Agente sm] --> BACKLOG[docs/BACKLOG.md]
     end
 
-    subgraph GATE [" ✅ QUALITY GATE "]
-        direction TB
-        QA[QA / PM Review]
-        QA -->|Aprovado| OK([✓ Pronto para dev])
-        QA -->|Reprovado| FEEDBACK[Feedback loop]
+    subgraph GATE [" FASE 4 — QA Gate "]
+        QG[Agente qa-gate] --> V{Veredito}
     end
 
-    PHASE1 --> PHASE2
-    PHASE2 --> PHASE3
-    PHASE3 --> GATE
-    FEEDBACK -->|Volta à fase com problema| PHASE1
-    FEEDBACK -->|Volta à fase com problema| PHASE2
-    FEEDBACK -->|Volta à fase com problema| PHASE3
+    P1 --> P2
+    P2 --> P3
+    P3 --> GATE
 
-    OK --> DEV[🚀 Workflow de Desenvolvimento]
+    V -->|APROVADO| DEV([Workflow de Desenvolvimento])
+    V -->|REPROVADO| FB[Feedback loop]
+    FB -.->|volta a fase com problema| P1
+    FB -.-> P2
+    FB -.-> P3
 
-    style PHASE1 fill:#1e3a5f,stroke:#3b82f6,stroke-width:2px,color:#e0f2fe
-    style PHASE2 fill:#3b1f5e,stroke:#8b5cf6,stroke-width:2px,color:#ede9fe
-    style PHASE3 fill:#1a3c34,stroke:#10b981,stroke-width:2px,color:#d1fae5
+    style P1 fill:#1e3a5f,stroke:#3b82f6,stroke-width:2px,color:#e0f2fe
+    style P2 fill:#3b1f5e,stroke:#8b5cf6,stroke-width:2px,color:#ede9fe
+    style P3 fill:#1a3c34,stroke:#10b981,stroke-width:2px,color:#d1fae5
     style GATE fill:#5c3a1e,stroke:#f59e0b,stroke-width:2px,color:#fef3c7
-    style START fill:#0f172a,stroke:#94a3b8,color:#f8fafc
-    style DEV fill:#0f172a,stroke:#94a3b8,color:#f8fafc
-    style OK fill:#064e3b,stroke:#10b981,color:#d1fae5
+    style DEV fill:#064e3b,stroke:#10b981,color:#d1fae5
 ```
+
+## Agentes do planejamento
+
+| Agente | Model | Responsabilidade | Input | Output |
+|--------|-------|------------------|-------|--------|
+| `briefing` | opus | Discovery guiado em 6 dimensoes | Ideia bruta do usuario | `docs/BRIEFING.md` |
+| `pm` | opus | PRD com epicos, MoSCoW e criterios de aceitacao | `BRIEFING.md` | `docs/PRD.md` |
+| `sm` | opus | Stories, tasks, estimativas e sprints | `PRD.md` | `docs/BACKLOG.md` |
+| `qa-gate` | haiku | Validacao read-only dos artefatos | Todos os artefatos | Veredito no chat |
+
+## Slash commands do planejamento
+
+| Comando | Agente | Descricao |
+|---------|--------|-----------|
+| `/briefing` | briefing | Inicia ou revisa o briefing do projeto |
+| `/prd` | pm | Gera ou revisa o PRD a partir do briefing |
+| `/backlog` | sm | Decompoe o PRD em stories e tasks |
+| `/qa-gate` | qa-gate | Valida os artefatos de planejamento |
+| `/sm` | sm | Invoca o Scrum Master para tarefas gerais de backlog |
+| `/refine` | sm | Refina stories — divide, detalha, re-estima |
+| `/sprint` | sm | Planeja ou reorganiza sprints |
+| `/progress` | sm | Rastreia progresso do backlog |
 
 ---
 
-## Mapa de Agentes
+## Fase 1 — Discovery (agente `briefing`)
 
-Cada fase é executada por um agente especializado com responsabilidades bem definidas.
+Transforma uma ideia vaga em briefing estruturado via entrevista guiada.
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#475569', 'lineColor': '#94a3b8', 'secondaryColor': '#0f172a', 'tertiaryColor': '#334155'}}}%%
+**Fluxo:** verifica se `docs/BRIEFING.md` existe (se sim, oferece revisar/resumir) → pede o pitch livre do usuario → identifica gaps nas 6 dimensoes → entrevista apenas as dimensoes com gaps (max 3 perguntas por mensagem) → recap com confirmacao → gera `docs/BRIEFING.md`.
 
-block-beta
-    columns 4
+**As 6 dimensoes:**
 
-    block:discovery:1
-        columns 1
-        A["📋 Briefing Agent"]
-        A1["Discovery & Elicitação"]
-    end
+| Dimensao | O que explora |
+|----------|---------------|
+| Visao | Problema, proposta de valor, diferencial, nao-objetivos |
+| Publico | Personas, dores, jornadas, usuarios secundarios |
+| Funcionalidades | Core (MVP), desejaveis (V1), futuras (V2+) |
+| Tecnico | Integracoes externas, performance, restricoes (LGPD etc.) |
+| Negocio | Monetizacao, KPIs, timeline, orcamento |
+| Design | Referencias visuais, tom da marca, acessibilidade |
 
-    block:definition:1
-        columns 1
-        B["📐 Product Manager"]
-        B1["PRD & Épicos"]
-    end
-
-    block:decomposition:1
-        columns 1
-        C["🔨 Scrum Master"]
-        C1["Stories & Tasks"]
-    end
-
-    block:quality:1
-        columns 1
-        D["✅ QA Gate"]
-        D1["Validação & Feedback"]
-    end
-
-    style discovery fill:#1e3a5f,stroke:#3b82f6,stroke-width:2px,color:#e0f2fe
-    style definition fill:#3b1f5e,stroke:#8b5cf6,stroke-width:2px,color:#ede9fe
-    style decomposition fill:#1a3c34,stroke:#10b981,stroke-width:2px,color:#d1fae5
-    style quality fill:#5c3a1e,stroke:#f59e0b,stroke-width:2px,color:#fef3c7
-```
-
-| Agente | Slug | Responsabilidade | Input | Output |
-|--------|------|------------------|-------|--------|
-| **Briefing** | `briefing` | Conduzir discovery com o usuário, fazer perguntas estratégicas | Ideia bruta do usuário | `BRIEFING.md` |
-| **Product Manager** | `pm` | Traduzir briefing em PRD profissional, definir épicos | `BRIEFING.md` | `PRD.md` + Épicos |
-| **Scrum Master** | `sm` | Decompor PRD em stories e tasks seguindo Agile/Scrum | `PRD.md` | `BACKLOG.md` |
-| **QA Gate** | `qa-gate` | Validar qualidade e completude de todos os artefatos | Todos os artefatos | Aprovação ou Feedback |
+**Artefato:** `docs/BRIEFING.md` — visao, personas, funcionalidades, requisitos tecnicos, metricas, restricoes e referencias de UX. Gaps ficam marcados como `[A DEFINIR]`.
 
 ---
 
-## Fase 1 — Discovery (Briefing Agent)
+## Fase 2 — Definicao (agente `pm`)
 
-### Objetivo
+Traduz o briefing em **PRD (Product Requirements Document)** profissional.
 
-Transformar uma ideia vaga em um briefing estruturado e detalhado. O agente conduz uma entrevista guiada com o usuário.
+**Responsabilidades:**
 
-### Fluxo detalhado
+- Traduzir linguagem de negocio em requisitos rastreaveis
+- Definir epicos (EP-NN) com >= 3 criterios de aceitacao mensuraveis cada
+- Priorizar via MoSCoW (distribuicao equilibrada — nunca tudo Must)
+- Delimitar MVP (max 5-7 epicos) vs releases futuras (V1, V2+)
+- Identificar riscos, mitigacoes e dependencias (sem ciclos)
+- Definir requisitos nao-funcionais especificos do projeto
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'lineColor': '#3b82f6', 'secondaryColor': '#0f172a'}}}%%
-
-sequenceDiagram
-    participant U as 👤 Usuário
-    participant BA as 📋 Briefing Agent
-    participant FS as 📂 File System
-
-    BA->>FS: Verifica se BRIEFING.md existe
-    alt Briefing já existe
-        BA->>U: Briefing encontrado. Deseja revisar ou prosseguir?
-    else Briefing não existe
-        BA->>U: Vamos construir o briefing do projeto!
-        loop Entrevista guiada
-            BA->>U: Pergunta sobre visão, público, funcionalidades...
-            U->>BA: Resposta do usuário
-            BA->>BA: Processa e identifica gaps
-        end
-        BA->>FS: Gera BRIEFING.md
-        BA->>U: Briefing concluído! Resumo apresentado.
-    end
-```
-
-### Conhecimentos do agente
-
-- **Stack técnica:** Next.js (App Router), TypeScript, Tailwind CSS, Supabase (Auth + DB + Storage), shadcn/ui
-- **Gestão de projetos:** Sabe fazer as perguntas certas para extrair requisitos
-- **UX/Produto:** Entende personas, jornadas de usuário, MVP vs produto completo
-
-### Categorias de perguntas
-
-O Briefing Agent cobre **6 dimensões**:
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'lineColor': '#3b82f6'}}}%%
-
-mindmap
-    root((Briefing))
-        🎯 Visão
-            Problema que resolve
-            Proposta de valor
-            Diferencial competitivo
-        👥 Público
-            Personas principais
-            Jornadas de usuário
-            Necessidades & dores
-        ⚙️ Funcionalidades
-            Features core (MVP)
-            Features desejáveis
-            Features futuras
-        🏗️ Técnico
-            Integrações externas
-            Requisitos de performance
-            Restrições técnicas
-        📊 Negócio
-            Modelo de monetização
-            Métricas de sucesso (KPIs)
-            Timeline desejada
-        🎨 Design
-            Referências visuais
-            Tom & voz da marca
-            Acessibilidade
-```
-
-### Artefato de saída: `BRIEFING.md`
-
-Localização: `docs/BRIEFING.md`
-
-Estrutura esperada:
-- Visão do projeto
-- Público-alvo e personas
-- Funcionalidades (core, desejáveis, futuras)
-- Requisitos técnicos e integrações
-- Métricas de sucesso
-- Restrições e premissas
-- Referências visuais e de UX
+**Artefato:** `docs/PRD.md` (10 secoes) — resumo executivo, objetivos e metricas, personas, escopo, epicos, requisitos nao-funcionais, arquitetura de alto nivel, riscos, cronograma de releases e glossario.
 
 ---
 
-## Fase 2 — Definição (Product Manager Agent)
+## Fase 3 — Decomposicao (agente `sm`)
 
-### Objetivo
+Decompoe o PRD em **stories** e **tasks** granulares, prontas para desenvolvimento.
 
-Traduzir o briefing em um **PRD (Product Requirements Document)** profissional, com épicos e critérios de aceitação claros.
+**Hierarquia:** Epico (definido pelo PM) → User Story (SM) → Task tecnica (SM).
 
-### Fluxo detalhado
+| Nivel | Formato |
+|-------|---------|
+| Epico | Titulo + descricao + criterios de aceitacao (herdado do PRD) |
+| Story | "Como [persona], quero [acao] para [beneficio]" + AC em Given/When/Then |
+| Task | Tarefa tecnica executavel em 2-4h, sempre com arquivos-alvo |
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'lineColor': '#8b5cf6', 'secondaryColor': '#0f172a'}}}%%
+**Metodologia:** estimativas t-shirt (P < 2h, M 2-4h, G 4-8h — acima disso, quebrar a story), validacao INVEST por story, dependencias mapeadas (Depende de / Bloqueia), sprints de 1 semana com Sprint Goal.
 
-sequenceDiagram
-    participant PM as 📐 Product Manager
-    participant FS as 📂 File System
-    participant U as 👤 Usuário
-
-    PM->>FS: Lê BRIEFING.md
-    PM->>PM: Analisa e estrutura requisitos
-    PM->>PM: Define épicos de alto nível
-    PM->>PM: Estabelece critérios de aceitação
-    PM->>PM: Mapeia dependências entre épicos
-    PM->>FS: Gera PRD.md
-    PM->>U: PRD pronto para revisão
-    alt Usuário tem ajustes
-        U->>PM: Feedback e ajustes
-        PM->>FS: Atualiza PRD.md
-    end
-```
-
-### Responsabilidades do PM
-
-- Traduzir linguagem de negócio em requisitos técnicos
-- Definir **épicos** (agrupamentos de alto nível)
-- Estabelecer **critérios de aceitação** por épico
-- Priorizar features (MoSCoW ou similar)
-- Identificar riscos e dependências
-- Definir escopo do MVP vs releases futuras
-
-### Artefato de saída: `PRD.md`
-
-Localização: `docs/PRD.md`
-
-Estrutura esperada:
-- Resumo executivo
-- Objetivos e métricas de sucesso
-- Personas e jornadas
-- Épicos com descrição e critérios de aceitação
-- Requisitos não-funcionais (performance, segurança, acessibilidade)
-- Arquitetura de alto nível
-- Riscos e mitigações
-- Cronograma de releases (MVP → V1 → V2)
+**Artefato:** `docs/BACKLOG.md` — Definition of Done (3 niveis), epicos com stories (S-NNN) e tasks (T-NNN), dependencias e sprints sugeridas. E a **fonte de verdade** do desenvolvimento.
 
 ---
 
-## Fase 3 — Decomposição (Scrum Master Agent)
+## Fase 4 — QA Gate (agente `qa-gate`)
 
-### Objetivo
+Validacao executada pelo agente **`qa-gate`** (model haiku, **read-only**: apenas Read, Glob e Grep). Ele le os artefatos, valida contra checklists, faz validacao cruzada e emite o veredito **no chat** — nunca cria ou edita arquivos.
 
-Decompor o PRD em **stories** e **tasks** granulares, prontas para desenvolvimento, seguindo metodologia Agile/Scrum.
+> O agente `qa` nao participa do planejamento — ele cuida apenas de QA de desenvolvimento (testes, a11y, performance, seguranca).
 
-### Fluxo detalhado
+### Criterios de aprovacao
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'lineColor': '#10b981', 'secondaryColor': '#0f172a'}}}%%
-
-sequenceDiagram
-    participant SM as 🔨 Scrum Master
-    participant FS as 📂 File System
-
-    SM->>FS: Lê PRD.md (épicos + requisitos)
-    SM->>SM: Decompõe épicos em user stories
-    SM->>SM: Aplica formato "Como [persona]..."
-    SM->>SM: Define critérios de aceitação por story
-    SM->>SM: Quebra stories em tasks técnicas
-    SM->>SM: Estima complexidade (story points)
-    SM->>SM: Organiza em sprints sugeridas
-    SM->>FS: Gera BACKLOG.md
-```
-
-### Hierarquia Agile
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'lineColor': '#10b981'}}}%%
-
-graph TD
-    EPIC[📦 Épico<br/><i>Definido pelo PM</i>] --> STORY1[📝 User Story 1]
-    EPIC --> STORY2[📝 User Story 2]
-    EPIC --> STORY3[📝 User Story N]
-
-    STORY1 --> TASK1A[⚡ Task 1.1]
-    STORY1 --> TASK1B[⚡ Task 1.2]
-    STORY2 --> TASK2A[⚡ Task 2.1]
-    STORY2 --> TASK2B[⚡ Task 2.2]
-    STORY2 --> TASK2C[⚡ Task 2.3]
-    STORY3 --> TASK3A[⚡ Task 3.1]
-
-    style EPIC fill:#3b1f5e,stroke:#8b5cf6,stroke-width:2px,color:#ede9fe
-    style STORY1 fill:#1a3c34,stroke:#10b981,stroke-width:2px,color:#d1fae5
-    style STORY2 fill:#1a3c34,stroke:#10b981,stroke-width:2px,color:#d1fae5
-    style STORY3 fill:#1a3c34,stroke:#10b981,stroke-width:2px,color:#d1fae5
-    style TASK1A fill:#1e3a5f,stroke:#3b82f6,stroke-width:1px,color:#e0f2fe
-    style TASK1B fill:#1e3a5f,stroke:#3b82f6,stroke-width:1px,color:#e0f2fe
-    style TASK2A fill:#1e3a5f,stroke:#3b82f6,stroke-width:1px,color:#e0f2fe
-    style TASK2B fill:#1e3a5f,stroke:#3b82f6,stroke-width:1px,color:#e0f2fe
-    style TASK2C fill:#1e3a5f,stroke:#3b82f6,stroke-width:1px,color:#e0f2fe
-    style TASK3A fill:#1e3a5f,stroke:#3b82f6,stroke-width:1px,color:#e0f2fe
-```
-
-### Divisão de responsabilidades
-
-| Nível | Quem define | Formato |
-|-------|-------------|---------|
-| **Épico** | Product Manager | Título + descrição + critérios de aceitação |
-| **User Story** | Scrum Master | "Como [persona], quero [ação] para [benefício]" |
-| **Task** | Scrum Master | Tarefa técnica granular, executável em horas |
-
-### Artefato de saída: `BACKLOG.md`
-
-Localização: `docs/BACKLOG.md`
-
-Estrutura esperada:
-- Épicos (herdados do PRD)
-  - User Stories por épico
-    - Critérios de aceitação
-    - Story points (estimativa)
-    - Tasks técnicas
-  - Dependências entre stories
-- Sugestão de sprints
-- Definition of Done (DoD)
-
----
-
-## Fase 4 — Quality Gate
-
-### Objetivo
-
-Validar que todos os artefatos estão completos, consistentes e prontos para alimentar o workflow de desenvolvimento.
-
-### Checklist de validação
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'lineColor': '#f59e0b'}}}%%
-
-graph LR
-    subgraph BRIEFING_CHECK [" Briefing "]
-        B1[Visão clara?]
-        B2[Público definido?]
-        B3[Features listadas?]
-        B4[Restrições mapeadas?]
-    end
-
-    subgraph PRD_CHECK [" PRD "]
-        P1[Épicos definidos?]
-        P2[Critérios de aceitação?]
-        P3[Requisitos não-funcionais?]
-        P4[MVP delimitado?]
-    end
-
-    subgraph BACKLOG_CHECK [" Backlog "]
-        S1[Stories no formato correto?]
-        S2[Tasks granulares?]
-        S3[Estimativas presentes?]
-        S4[Dependências mapeadas?]
-    end
-
-    BRIEFING_CHECK --> VERDICT
-    PRD_CHECK --> VERDICT
-    BACKLOG_CHECK --> VERDICT
-
-    VERDICT{Todos os checks<br/>passaram?}
-    VERDICT -->|Sim| APPROVED[✅ Aprovado]
-    VERDICT -->|Não| REJECTED[🔄 Feedback]
-
-    style BRIEFING_CHECK fill:#1e3a5f,stroke:#3b82f6,stroke-width:2px,color:#e0f2fe
-    style PRD_CHECK fill:#3b1f5e,stroke:#8b5cf6,stroke-width:2px,color:#ede9fe
-    style BACKLOG_CHECK fill:#1a3c34,stroke:#10b981,stroke-width:2px,color:#d1fae5
-    style APPROVED fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#d1fae5
-    style REJECTED fill:#5c1d1d,stroke:#ef4444,stroke-width:2px,color:#fee2e2
-```
-
-### Critérios de aprovação
-
-| Artefato | Critério | Obrigatório |
+| Artefato | Criterio | Obrigatorio |
 |----------|----------|:-----------:|
-| `BRIEFING.md` | Todas as 6 dimensões preenchidas | ✅ |
-| `BRIEFING.md` | Sem ambiguidades ou contradições | ✅ |
-| `PRD.md` | Pelo menos 1 épico definido | ✅ |
-| `PRD.md` | Cada épico com critérios de aceitação | ✅ |
-| `PRD.md` | MVP claramente delimitado | ✅ |
-| `PRD.md` | Requisitos não-funcionais presentes | ✅ |
-| `BACKLOG.md` | Stories no formato "Como X, quero Y para Z" | ✅ |
-| `BACKLOG.md` | Cada story com pelo menos 1 task | ✅ |
-| `BACKLOG.md` | Estimativas em story points | ⚠️ |
-| `BACKLOG.md` | Sprints sugeridas | ⚠️ |
+| `BRIEFING.md` | 6 dimensoes preenchidas | Sim |
+| `BRIEFING.md` | Sem ambiguidades ou contradicoes | Sim |
+| `PRD.md` | Pelo menos 1 epico (EP-NN) com criterios de aceitacao | Sim |
+| `PRD.md` | MVP claramente delimitado | Sim |
+| `PRD.md` | Requisitos nao-funcionais presentes | Sim |
+| `PRD.md` | Riscos e mitigacoes identificados | Sim |
+| `BACKLOG.md` | Stories no formato "Como X, quero Y para Z" | Sim |
+| `BACKLOG.md` | Cada story com pelo menos 1 task e criterios de aceitacao | Sim |
+| `BACKLOG.md` | Estimativas, dependencias e sprints | Desejavel |
+
+### Validacao cruzada
+
+- Todas as features do BRIEFING estao refletidas no PRD?
+- Todos os epicos do PRD tem stories no BACKLOG?
+- Requisitos nao-funcionais do PRD tem tasks correspondentes?
 
 ### Feedback loop
 
-Quando o QA Gate reprova, ele:
-1. Identifica exatamente **qual artefato** tem problema
-2. Descreve **o que está faltando ou inconsistente**
-3. Aponta **qual agente** precisa corrigir
-4. O fluxo retorna à fase correspondente
+Quando o `qa-gate` reprova, ele emite veredito REPROVADO indicando: qual artefato falhou, o que esta faltando (com evidencia da secao), qual agente corrige (`briefing`, `pm` ou `sm`) e qual skill rodar. Qualquer criterio obrigatorio em FALHA reprova; criterio desejavel ausente vira apenas observacao. O fluxo retorna a fase correspondente.
 
 ---
 
 ## Fluxo de Arquivos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'lineColor': '#94a3b8'}}}%%
-
-graph LR
-    subgraph DOCS [" 📁 docs/ "]
-        BRIEF[BRIEFING.md]
-        PRD[PRD.md]
-        BACKLOG[BACKLOG.md]
-    end
-
-    subgraph ROOT [" 📁 raiz "]
-        CLAUDE[CLAUDE.md]
-        TASKS[TASKS.md]
-    end
-
-    BRIEF -->|lido pelo PM| PRD
-    PRD -->|lido pelo SM| BACKLOG
-    BACKLOG -->|fonte de verdade| CLAUDE
-    BACKLOG -->|atualiza| TASKS
-
-    style DOCS fill:#0f172a,stroke:#334155,stroke-width:2px,color:#f8fafc
-    style ROOT fill:#0f172a,stroke:#334155,stroke-width:2px,color:#f8fafc
-    style BACKLOG fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#d1fae5
-    style CLAUDE fill:#5c3a1e,stroke:#f59e0b,stroke-width:2px,color:#fef3c7
 ```
-
-### Relação entre artefatos
-
-- **`BRIEFING.md`** → Input para o PM. Contém a visão crua do projeto.
-- **`PRD.md`** → Input para o SM. Contém requisitos estruturados e épicos.
-- **`BACKLOG.md`** → **Fonte de verdade** do projeto. O Claude lê este arquivo (via `CLAUDE.md`) para saber:
-  - Onde estamos no projeto
-  - Quais são os próximos passos
-  - Status de cada story/task
-- **`CLAUDE.md`** → Referencia `BACKLOG.md` como handoff principal.
-- **`TASKS.md`** → Mantido em sync com o backlog para tracking rápido.
-
----
-
-## Ciclo de Vida Completo
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'lineColor': '#94a3b8'}}}%%
-
-stateDiagram-v2
-    [*] --> Ideação: Nova ideia
-
-    state "📋 Discovery" as Discovery {
-        [*] --> VerificaBriefing
-        VerificaBriefing --> EntrevistaUsuario: Não existe
-        VerificaBriefing --> ProssegueComExistente: Já existe
-        EntrevistaUsuario --> GeraBriefing
-        GeraBriefing --> [*]
-        ProssegueComExistente --> [*]
-    }
-
-    state "📐 Definição" as Definicao {
-        [*] --> AnalisaBriefing
-        AnalisaBriefing --> EstruturaRequisitos
-        EstruturaRequisitos --> DefineEpicos
-        DefineEpicos --> GeraPRD
-        GeraPRD --> [*]
-    }
-
-    state "🔨 Decomposição" as Decomposicao {
-        [*] --> LePRD
-        LePRD --> CriaStories
-        CriaStories --> CriaTasks
-        CriaTasks --> EstimaComplexidade
-        EstimaComplexidade --> OrganizaSprints
-        OrganizaSprints --> GeraBacklog
-        GeraBacklog --> [*]
-    }
-
-    state "✅ Quality Gate" as QualityGate {
-        [*] --> ValidaBriefing
-        ValidaBriefing --> ValidaPRD
-        ValidaPRD --> ValidaBacklog
-        ValidaBacklog --> Veredicto
-        Veredicto --> [*]: Aprovado
-        Veredicto --> FeedbackLoop: Reprovado
-        FeedbackLoop --> [*]
-    }
-
-    Ideação --> Discovery
-    Discovery --> Definicao
-    Definicao --> Decomposicao
-    Decomposicao --> QualityGate
-    QualityGate --> Desenvolvimento: Aprovado
-    QualityGate --> Discovery: Feedback (briefing)
-    QualityGate --> Definicao: Feedback (PRD)
-    QualityGate --> Decomposicao: Feedback (backlog)
-    Desenvolvimento --> [*]
+docs/BRIEFING.md   → input do pm        (visao crua do projeto)
+docs/PRD.md        → input do sm        (requisitos estruturados e epicos)
+docs/BACKLOG.md    → FONTE DE VERDADE   (stories e tasks; status atualizado durante o dev)
+TASKS.md           → tracking rapido de fases e marcos (mantido em sync)
+CLAUDE.md          → referencia o BACKLOG.md como handoff principal
 ```
 
 ---
 
-## Resumo dos Skills/Commands
+## Proximo passo
 
-Após a criação dos agentes, os seguintes comandos estarão disponíveis:
-
-| Comando | Agente | Descrição |
-|---------|--------|-----------|
-| `/briefing` | Briefing | Inicia ou revisa o briefing do projeto |
-| `/prd` | Product Manager | Gera PRD a partir do briefing |
-| `/backlog` | Scrum Master | Decompõe PRD em stories e tasks |
-| `/qa-gate` | QA Gate | Valida todos os artefatos de planejamento |
+Com o BACKLOG.md aprovado pelo `qa-gate`, o desenvolvimento segue o **`WORKFLOW-DEVELOPMENT.md`** — do backlog ao deploy, com handoff por story (S-NNN referenciada em branch e commits).
 
 ---
 
-## Próximos passos
-
-Os agentes descritos neste documento precisam ser criados. As tarefas estão registradas em `TASKS.md` na seção **"Fase 7 — Workflow de Planejamento (Agentes)"**.
-
-Após a criação dos agentes de planejamento, será criado um segundo documento: **`WORKFLOW-DEVELOPMENT.md`** — descrevendo o fluxo de desenvolvimento (coding, review, testing, deploy).
-
----
-
-> Última atualização: 2026-02-27
+> Ultima atualizacao: 2026-06-12

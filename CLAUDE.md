@@ -17,6 +17,11 @@ Vanguarda e uma aplicacao web fullstack moderna em fase inicial (greenfield).
 - **Storage:** Supabase Storage
 - **Runtime:** Node.js v25.6.0 / npm 11.8.0
 
+## Supabase
+
+- **Project ID:** `pppoerbszfgahlcercyt`
+- **Regiao:** `sa-east-1`
+
 ## Decisoes tecnicas tomadas
 
 1. App Router (e nao Pages Router) — padrao moderno do Next.js
@@ -33,6 +38,44 @@ Vanguarda e uma aplicacao web fullstack moderna em fase inicial (greenfield).
 - Manter `TASKS.md` atualizado a cada etapa concluida
 - Variaveis de ambiente sensiveis nunca no repositorio (usar `.env.local`)
 - Commits em portugues ou ingles (a definir com o usuario)
+
+## Regras compartilhadas dos agentes
+
+- Nunca inventar requisitos — basear-se estritamente no artefato-fonte (pitch → briefing → PRD → backlog)
+- Nunca expor ou commitar secrets, conteudo de `.env` ou tokens
+- Atualizar `TASKS.md` ao concluir etapas
+- Validacao com Zod em Server Actions e inputs de usuario
+- `getUser()` sempre — nunca `getSession()` para verificar autenticacao
+- Arquivos kebab-case com export PascalCase named
+- `cva` para variantes de componentes
+
+## Definition of Done
+
+### Story DoD
+
+- Todos os acceptance criteria verificados
+- Sem erros TypeScript (`tsc --noEmit`)
+- Build passa (`next build`)
+- `TASKS.md` atualizado
+
+### Sprint DoD
+
+- Todas as stories atendem o Story DoD
+- Integracao entre stories verificada
+- Sem regressoes
+- Deploy preview funcional
+
+### Release DoD
+
+- Sprint DoD completo
+- Core Web Vitals nos alvos (LCP < 2.5s, CLS < 0.1, INP < 200ms)
+- Auditoria de acessibilidade (WCAG 2.1 AA)
+- Review de seguranca
+
+## Requisitos nao-funcionais padrao
+
+- **Acessibilidade:** WCAG 2.1 AA
+- **Navegadores:** ultimas 2 versoes dos navegadores modernos
 
 ## Performance Web
 
@@ -126,7 +169,21 @@ TASKS.md           → Tracking rapido de fases e marcos do projeto
 3. **Ao concluir uma story/task:** atualize o status no `BACKLOG.md` (e `TASKS.md` se relevante)
 4. **Se o BACKLOG.md nao existir:** o workflow de planejamento ainda nao foi executado — use `/briefing` → `/prd` → `/backlog` → `/qa-gate`
 
+## Agentes do projeto
+
+| Agente | Model | Escopo |
+|--------|-------|--------|
+| `briefing` | opus | Planejamento — discovery guiado em 6 dimensoes, gera `docs/BRIEFING.md` |
+| `pm` | opus | Planejamento — PRD com epicos, MoSCoW e criterios de aceitacao, gera `docs/PRD.md` |
+| `sm` | opus | Planejamento — stories, tasks, estimativas e sprints, gera `docs/BACKLOG.md` |
+| `qa-gate` | haiku | Gate read-only — valida artefatos de planejamento e emite veredito no chat |
+| `qa` | sonnet | Execucao — development QA: testes, a11y, performance e seguranca |
+| `frontend` | sonnet | Execucao — componentes de negocio, paginas e layouts consumindo o DS |
+| `designops` | sonnet | Execucao — governanca do DS: tokens, primitivos shadcn e auditoria |
+| `storybook-expert` | sonnet | Execucao — stories CSF3, docs MDX, interaction tests e a11y no Storybook |
+| `devops` | opus | Infra — Supabase, Vercel, code review (`/review`), deploy, seguranca e arquitetura |
+
 ### Workflows documentados
 
-- **Planejamento:** `docs/WORKFLOW-PLANNING.md` — da ideia ao backlog
-- **Desenvolvimento:** `docs/WORKFLOW-DEVELOPMENT.md` — do backlog ao deploy
+- **Planejamento:** `docs/WORKFLOW-PLANNING.md` — da ideia ao backlog (`/briefing` → `/prd` → `/backlog` → `/qa-gate`)
+- **Desenvolvimento:** `docs/WORKFLOW-DEVELOPMENT.md` — do backlog ao deploy (6 fases, handoff por story S-NNN em branch e commits)

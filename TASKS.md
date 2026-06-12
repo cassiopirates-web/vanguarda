@@ -94,13 +94,12 @@ Arquivo de controle de tarefas. Consultar sempre no inicio de cada sessao.
   - Conhecimento: Agile/Scrum, decomposicao de requisitos, estimativas, INVEST, DoD
   - Responsabilidade: decompor PRD em stories e tasks, gerar `docs/BACKLOG.md`
   - Formato de stories: "Como [persona], quero [acao] para [beneficio]"
-- [x] Criar agente **QA** (`qa`) — escopo estendido: Planning QA Gate + Development QA
+- [x] Criar agente **QA** (`qa`) — development QA
   - Agente: `.claude/agents/qa.md`
-  - Skills: `/qa`, `/qa-gate`, `/qa-test`, `/qa-a11y`, `/qa-perf`, `/qa-security`, `/qa-audit`
+  - Skills: `/qa`, `/qa-test`, `/qa-a11y`, `/qa-perf`, `/qa-security`, `/qa-audit`
   - Memoria persistente: `.claude/agent-memory/qa/`
-  - Planning: valida BRIEFING.md, PRD.md, BACKLOG.md contra checklists
   - Development: testes (Vitest/Playwright), a11y (WCAG 2.1 AA), performance (CWV), seguranca (6 areas)
-  - Nota: escopo expandido alem do QA Gate original — cobre todo o ciclo de qualidade
+  - Nota: o Planning QA Gate foi extraido para o agente dedicado `qa-gate` (haiku, read-only, skill `/qa-gate`)
 - [x] Integrar `BACKLOG.md` como fonte de verdade no `CLAUDE.md`
 - [x] Documentar workflow de desenvolvimento (`docs/WORKFLOW-DEVELOPMENT.md`)
 
