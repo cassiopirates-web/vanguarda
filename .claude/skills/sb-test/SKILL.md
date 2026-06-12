@@ -35,6 +35,12 @@ export const WithInteraction: Story = {
 };
 ```
 
+## Convencoes
+
+- Queries por role/label (`getByRole`, `getByLabelText`) — nunca por classe ou testid sem necessidade
+- Nomes descritivos para stories de interacao: `WithInteraction`, `SubmitsForm`, `KeyboardNavigation`
+- `await` em toda chamada de `userEvent` e `expect`
+
 ## Contexto
 
 - Se o componente nao tem stories, crie-as primeiro (use `/sb-story <componente>`)
