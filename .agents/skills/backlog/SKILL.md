@@ -11,7 +11,7 @@ Decomponha o PRD em user stories e tasks tecnicas: **$ARGUMENTS**
 ## Fluxo
 
 1. Leia `docs/PRD.md` (input principal — epicos e requisitos do PM)
-2. Leia `CLAUDE.md` (contexto tecnico e convencoes do projeto)
+2. Leia `AGENTS.md` (contexto tecnico e convencoes do projeto)
 3. Decomponha cada epico em user stories (formato "Como X, quero Y para Z")
 4. Defina acceptance criteria (Given/When/Then) para cada story
 5. Quebre stories em tasks tecnicas granulares (max 4h, com arquivos-alvo)

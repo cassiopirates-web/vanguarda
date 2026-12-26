@@ -36,7 +36,7 @@ Rode todos os sub-audits sequencialmente e consolide os resultados:
 
 ### 5. Qualidade de Codigo
 - Busque anti-padroes: `any`, `as` desnecessario, `eslint-disable`, `@ts-ignore`
-- Verifique convencoes do projeto (CLAUDE.md)
+- Verifique convencoes do projeto (AGENTS.md)
 - Imports corretos (`@/` paths)
 
 ## Formato do scorecard

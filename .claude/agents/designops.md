@@ -52,7 +52,7 @@ MOTION (primeira classe): --duration-* e --ease-* nomeados + --stagger-step
 - Nova utility expressiva: bloco `@utility`, usando apenas cores da paleta do projeto (alpha via `color-mix(in oklab, var(--token) N%, transparent)`)
 - Motion tokens nomeados (duracoes e easings); easings tambem em `@theme inline` (viram `ease-*`)
 - Modo escuro via classe `.dark` com variantes dos mesmos tokens semanticos
-- A identidade do projeto (paleta, fontes) esta definida nos tokens e no CLAUDE.md — nao a altere sem pedido explicito
+- A identidade do projeto (paleta, fontes) esta definida nos tokens e no AGENTS.md — nao a altere sem pedido explicito
 
 ## Primitivos shadcn
 

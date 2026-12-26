@@ -11,7 +11,7 @@ Execute uma **revisao completa** do PRD existente.
 
 1. Leia `docs/PRD.md` (obrigatorio — se nao existir, informe que e necessario gerar primeiro via `/prd`)
 2. Leia `docs/BRIEFING.md` para validacao cruzada
-3. Leia `CLAUDE.md` e `docs/ARCHITECTURE.md` para contexto tecnico
+3. Leia `AGENTS.md` e `docs/ARCHITECTURE.md` para contexto tecnico
 
 ## Checklist de revisao
 
@@ -23,7 +23,7 @@ Execute uma **revisao completa** do PRD existente.
 
 ### Consistencia
 - Features do BRIEFING.md estao refletidas nos epicos?
-- Decisoes tecnicas do CLAUDE.md sao respeitadas?
+- Decisoes tecnicas do AGENTS.md sao respeitadas?
 - Nao ha contradicoes internas entre secoes?
 - IDs de epicos (EP-XX) sao sequenciais e rastreavéis?
 

@@ -53,10 +53,10 @@ vanguarda/
 │   └── types/        # Tipos TypeScript
 ├── public/           # Assets estaticos
 ├── .env.example      # Template de variaveis de ambiente
-├── CLAUDE.md         # Contexto do projeto para o Claude Code
+├── AGENTS.md         # Instruções para os agentes
 └── TASKS.md          # Roadmap e controle de tarefas
 ```
 
 ## Decisoes tecnicas
 
-Documentadas em `CLAUDE.md`. Progresso em `TASKS.md`.
+Documentadas em `AGENTS.md`. Progresso em `TASKS.md`.

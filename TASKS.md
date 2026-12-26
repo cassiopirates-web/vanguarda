@@ -10,7 +10,7 @@ Arquivo de controle de tarefas. Consultar sempre no inicio de cada sessao.
 
 - [x] Definir stack (Next.js, TypeScript, Tailwind, Supabase)
 - [x] Criar README.md
-- [x] Criar CLAUDE.md (contexto para o Claude Code)
+- [x] Criar AGENTS.md (instruções para os agentes)
 - [x] Criar .env.example e .env (template de variaveis)
 - [x] Criar TASKS.md (este arquivo)
 - [x] Criar .gitignore adequado ao projeto
@@ -78,7 +78,7 @@ Arquivo de controle de tarefas. Consultar sempre no inicio de cada sessao.
 - [x] Documentar workflow de planejamento (`docs/WORKFLOW-PLANNING.md`)
 - [x] Criar agente **Briefing** (`briefing`)
   - Agente: `.claude/agents/briefing.md`
-  - Skill: `.claude/skills/briefing/SKILL.md` (comando `/briefing`)
+  - Skill: `.agents/skills/briefing/SKILL.md` (comando `/briefing`)
   - Conhecimento: stack do projeto, gestao de projetos, UX discovery
   - Responsabilidade: conduzir entrevista guiada e gerar `docs/BRIEFING.md`
   - Deve verificar se briefing ja existe antes de iniciar
@@ -90,7 +90,7 @@ Arquivo de controle de tarefas. Consultar sempre no inicio de cada sessao.
   - Tambem responsavel por definir epicos e participar do quality gate
 - [x] Criar agente **Scrum Master** (`sm`)
   - Agente: `.claude/agents/sm.md`
-  - Skill: `.claude/skills/backlog/SKILL.md` (comando `/backlog`)
+  - Skill: `.agents/skills/backlog/SKILL.md` (comando `/backlog`)
   - Conhecimento: Agile/Scrum, decomposicao de requisitos, estimativas, INVEST, DoD
   - Responsabilidade: decompor PRD em stories e tasks, gerar `docs/BACKLOG.md`
   - Formato de stories: "Como [persona], quero [acao] para [beneficio]"
@@ -100,7 +100,7 @@ Arquivo de controle de tarefas. Consultar sempre no inicio de cada sessao.
   - Memoria persistente: `.claude/agent-memory/qa/`
   - Development: testes (Vitest/Playwright), a11y (WCAG 2.1 AA), performance (CWV), seguranca (6 areas)
   - Nota: o Planning QA Gate foi extraido para o agente dedicado `qa-gate` (haiku, read-only, skill `/qa-gate`)
-- [x] Integrar `BACKLOG.md` como fonte de verdade no `CLAUDE.md`
+- [x] Integrar `BACKLOG.md` como fonte de verdade no `AGENTS.md`
 - [x] Documentar workflow de desenvolvimento (`docs/WORKFLOW-DEVELOPMENT.md`)
 
 ---

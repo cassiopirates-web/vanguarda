@@ -56,3 +56,6 @@ nul
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# atalhos das skills; a original mora em .agents/skills
+.claude/skills/

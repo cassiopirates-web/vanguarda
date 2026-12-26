@@ -137,7 +137,7 @@ mindmap
 graph LR
     subgraph ROOT [" 📁 / — Raiz do projeto "]
         direction TB
-        R1["CLAUDE.md — Contexto IA"]
+        R1["AGENTS.md — Contexto IA"]
         R2["TASKS.md — Roadmap"]
         R3["components.json — Config shadcn"]
         R4["package.json — Dependencias"]
@@ -162,7 +162,7 @@ graph LR
 
     subgraph CLAUDE [" 📁 /.claude — Config agentes "]
         direction TB
-        C1["skills/ — Skills dos agentes"]
+        C1["skills/ — Atalhos locais para .agents/skills/"]
         C2["settings.json — Permissoes"]
     end
 
@@ -190,7 +190,9 @@ vanguarda/
 │   ├── agent-memory/                 # Memoria persistente dos agentes
 │   │   ├── storybook-expert/         # Memoria do Storybook Expert
 │   │   └── qa/                       # Memoria do QA Agent
-│   └── skills/                       # Skills invocaveis por slash commands
+│   └── skills/                       # Atalhos locais, fora do Git
+├── .agents/
+│   └── skills/                       # Procedimentos compartilhados
 │       ├── auth-guard/SKILL.md       # /auth-guard — protecao de rotas
 │       ├── db-migration/SKILL.md     # /db-migration — migrations Supabase
 │       ├── deploy/SKILL.md           # /deploy — deploy Vercel
@@ -253,7 +255,7 @@ vanguarda/
 │
 ├── middleware.ts → src/middleware.ts  # ★ Middleware Next.js (auth + session)
 │
-├── CLAUDE.md                         # ★ Contexto principal para agentes IA
+├── AGENTS.md                         # ★ Contexto principal para agentes IA
 ├── TASKS.md                          # ★ Roadmap e tracking de progresso
 ├── components.json                   # Config do shadcn/ui CLI
 ├── package.json                      # Dependencias e scripts
@@ -272,7 +274,7 @@ Estes sao os arquivos que todo agente deve conhecer. Estao marcados com ★ no m
 
 graph TD
     subgraph CONTEXT [" 🧭 Contexto — Ler primeiro "]
-        CLAUDE_MD["CLAUDE.md<br/><i>Regras, convencoes, stack</i>"]
+        CLAUDE_MD["AGENTS.md<br/><i>Regras, convencoes, stack</i>"]
         TASKS_MD["TASKS.md<br/><i>O que foi feito, proximo passo</i>"]
     end
 
@@ -304,7 +306,7 @@ graph TD
 
 | Arquivo | Importancia | Quem modifica |
 |---------|-------------|---------------|
-| `CLAUDE.md` | **Fonte de verdade** do projeto. Regras, convencoes, stack definida, decisoes tecnicas. Todo agente le na inicializacao. | Qualquer agente (com cuidado) |
+| `AGENTS.md` | **Fonte de verdade** do projeto. Regras, convencoes, stack definida, decisoes tecnicas. Todo agente le na inicializacao. | Qualquer agente (com cuidado) |
 | `TASKS.md` | **Roadmap** do projeto. Tracking do que foi feito e o que falta. Deve estar sempre atualizado. | Qualquer agente ao concluir tarefa |
 | `globals.css` | **Tokens do DS**. CSS variables que definem cores, radius, fonts, spacing. Base visual de toda a aplicacao. | Apenas DesignOps |
 | `lib/utils.ts` | Helper `cn()` que combina `clsx` + `tailwind-merge`. Usado em todos os componentes. | Raramente modificado |
@@ -615,7 +617,7 @@ graph TD
 
 Ao iniciar uma nova sessao, o agente deve:
 
-1. ☐ Ler `CLAUDE.md` (regras e contexto)
+1. ☐ Ler `AGENTS.md` (regras e contexto)
 2. ☐ Ler `TASKS.md` (estado atual do projeto)
 3. ☐ Ler `docs/BACKLOG.md` quando existir (fonte de verdade do backlog)
 4. ☐ Identificar qual agente esta sendo invocado (governanca vs criacao)

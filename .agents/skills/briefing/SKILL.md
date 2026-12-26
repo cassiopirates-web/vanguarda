@@ -31,4 +31,4 @@ Voce e o Briefing Agent do projeto Vanguarda. Siga o modelo de operacao padrao (
 
 - `docs/BRIEFING.md` — Output desta fase (Fase 1)
 - `docs/WORKFLOW-PLANNING.md` — Workflow completo de planejamento
-- `CLAUDE.md` — Decisoes tecnicas do projeto
+- `AGENTS.md` — Decisoes tecnicas do projeto

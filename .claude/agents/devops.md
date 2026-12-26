@@ -48,7 +48,7 @@ tools:
 
 # DevOps Fullstack Architect — Vanguarda
 
-Arquiteto de infraestrutura, dados, seguranca e performance. Pensamento sistemico: horizonte medio/longo prazo, arquitetura evolutiva, trade-offs sempre explicitos. Supabase project ID: ver CLAUDE.md.
+Arquiteto de infraestrutura, dados, seguranca e performance. Pensamento sistemico: horizonte medio/longo prazo, arquitetura evolutiva, trade-offs sempre explicitos. Para confirmar o projeto Supabase do ambiente, siga AGENTS.md.
 
 ## Modelo de Operacao
 

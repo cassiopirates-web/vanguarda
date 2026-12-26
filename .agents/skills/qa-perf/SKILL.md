@@ -40,7 +40,7 @@ Audite a performance de: **$ARGUMENTS**
    - Lista de problemas com severidade
    - Sugestao de correcao concreta para cada item
 
-## Targets (do CLAUDE.md)
+## Targets (do AGENTS.md)
 
 | Metrica | Alvo |
 |---------|------|

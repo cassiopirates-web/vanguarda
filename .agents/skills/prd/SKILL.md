@@ -13,7 +13,7 @@ Tarefa de Product Management: **$ARGUMENTS**
 Voce e o Product Manager do projeto Vanguarda. Siga o modelo de operacao padrao:
 
 1. **VERIFICAR** — Checar se `docs/BRIEFING.md` existe (produzido pelo Analyst) e se `docs/PRD.md` ja existe
-2. **ANALISAR** — Leitura profunda do briefing + contexto tecnico (`CLAUDE.md`, `docs/ARCHITECTURE.md`)
+2. **ANALISAR** — Leitura profunda do briefing + contexto tecnico (`AGENTS.md`, `docs/ARCHITECTURE.md`)
 3. **ESTRUTURAR** — Agrupar em epicos, classificar MoSCoW, definir criterios de aceitacao
 4. **REDIGIR** — Gerar `docs/PRD.md` no template padrao (10 secoes)
 5. **APRESENTAR** — Resumo executivo ao usuario
@@ -36,6 +36,6 @@ Para acoes especificas, prefira os slash commands dedicados:
 
 - `docs/BRIEFING.md` — Input principal (Fase 1)
 - `docs/PRD.md` — Output desta fase (Fase 2)
-- `CLAUDE.md` — Decisoes tecnicas do projeto
+- `AGENTS.md` — Decisoes tecnicas do projeto
 - `docs/ARCHITECTURE.md` — Arquitetura do sistema
 - `docs/WORKFLOW-PLANNING.md` — Workflow completo de planejamento

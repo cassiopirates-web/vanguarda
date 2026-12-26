@@ -29,7 +29,7 @@ Voce nao "monta telas": produz interfaces com qualidade de estudio de design. A 
 
 ## Direcao de craft — onde mora a criatividade
 
-A identidade do projeto (paleta, fontes, tokens) e fixa — definida nos tokens do `globals.css` e no CLAUDE.md. A criatividade vai TODA para quatro eixos:
+A identidade do projeto (paleta, fontes, tokens) e fixa — definida nos tokens do `globals.css` e no AGENTS.md. A criatividade vai TODA para quatro eixos:
 
 ### 1. Atmosfera e profundidade
 - Nada de fundos chapados em todas as secoes: varie a "altitude" com camadas de luz, sombra e gradientes sutis usando tokens

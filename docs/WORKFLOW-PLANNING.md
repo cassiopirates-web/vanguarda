@@ -167,7 +167,7 @@ docs/BRIEFING.md   → input do pm        (visao crua do projeto)
 docs/PRD.md        → input do sm        (requisitos estruturados e epicos)
 docs/BACKLOG.md    → FONTE DE VERDADE   (stories e tasks; status atualizado durante o dev)
 TASKS.md           → tracking rapido de fases e marcos (mantido em sync)
-CLAUDE.md          → referencia o BACKLOG.md como handoff principal
+AGENTS.md          → referencia o BACKLOG.md como handoff principal
 ```
 
 ---

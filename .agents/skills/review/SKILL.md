@@ -15,7 +15,7 @@ Revise as mudancas pendentes no repositorio e retorne um relatorio de review.
 ## Contexto do projeto
 
 - Stack: Next.js (App Router), TypeScript, Tailwind CSS, Supabase
-- Leia `CLAUDE.md` para entender as convencoes do projeto
+- Leia `AGENTS.md` para entender as convencoes do projeto
 
 ## O que revisar
 
