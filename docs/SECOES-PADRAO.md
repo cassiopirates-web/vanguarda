@@ -1,10 +1,6 @@
-# Secoes padrao para projetos novos
+# Regras completas do projeto
 
-Regras completas dos agentes, criterios de pronto, Design System e backlog. As skills `install-workflow` e `install-ds` copiam estas secoes pelo titulo para as instrucoes do projeto novo: nao mude os titulos.
-
-## Supabase
-
-**Project ID:** TODO: configurar apos conectar Supabase
+Regras dos agentes, criterios de pronto, Design System e backlog. O `AGENTS.md` aponta para ca. Em um projeto novo, ajuste aqui o que for proprio dele.
 
 ## Regras compartilhadas dos agentes
 
@@ -79,7 +75,7 @@ GOVERNANCA (DesignOps)               CRIACAO (Frontend)
 - **Tokens:** CSS variables em `globals.css` (hex + oklch para destructive)
 - **Helper:** `cn()` em `src/lib/utils.ts` (clsx + tailwind-merge)
 - **Fontes:** Outfit (display, uppercase) + Inter (body) + JetBrains Mono via next/font
-- **Primary:** atmos (#77C5D5) — brand color principal
+- **Primary:** cor principal da marca, definida em `src/app/globals.css`
 - **Icones:** lucide-react
 - **Config:** `components.json` na raiz
 

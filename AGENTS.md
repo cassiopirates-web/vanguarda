@@ -15,7 +15,7 @@ Este é um ponto de partida público para sites com Next.js, React, TypeScript e
 | Entender login, cadastro e painel | `src/app/auth/`, `src/app/login/`, `src/app/signup/` e `src/app/dashboard/` |
 | Ver quem protege uma rota | `src/middleware.ts` e `src/lib/supabase/` |
 | Conferir o sistema de design | `docs/DESIGN-SYSTEM.md`, `components.json`, `src/app/globals.css` e `src/components/ui/` |
-| Regras completas dos agentes, critérios de pronto e uso do backlog | `docs/SECOES-PADRAO.md`. As skills de instalação copiam as seções dele |
+| Regras completas dos agentes, critérios de pronto e uso do backlog | `docs/SECOES-PADRAO.md`. Vai inteiro para os projetos novos |
 | Usar uma skill ou consultar um papel | `.agents/skills/` e `.claude/agents/` |
 
 ## Vale sempre
