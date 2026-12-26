@@ -6,7 +6,7 @@ Este é um ponto de partida público para sites com Next.js, React, TypeScript e
 
 | Preciso de | Abro |
 | --- | --- |
-| Começar um site a partir da base | Clone para uma pasta nova, fora desta, e troque o `origin` pelo repositório do projeto. Siga o Setup do `README.md` e depois `/briefing`. Sem login no site, retire `src/app/auth/`, `login/`, `signup/`, `dashboard/` e o middleware |
+| Começar um site a partir da base | Clone para uma pasta nova, fora desta, e troque o `origin` pelo repositório do projeto. Siga o Setup do `README.md` e depois `/briefing`. Sem login no site, retire `src/app/auth/`, `src/app/login/`, `src/app/signup/`, `src/app/dashboard/` e `src/middleware.ts` |
 | Instalar e rodar a base | `README.md` e os scripts de `package.json` |
 | Ver as etapas concluídas | `TASKS.md` |
 | Planejar um projeto ou desenvolver uma história | `docs/WORKFLOW-PLANNING.md` e `docs/WORKFLOW-DEVELOPMENT.md` |
