@@ -51,4 +51,4 @@ Peça no começo do projeto, por convite para o e-mail de quem cuida do site. Nu
 | Vercel e domínio | Acesso para publicar e mudar o DNS |
 | GA4 | Papel de Editor. Com a autorização de quem é dono da conta, retenção de eventos em 14 meses, porque o padrão é 2 |
 | Search Console | Permissão Total, necessária para pedir indexação |
-| Perfil da Empresa no Google | Só para quem também atende presencialmente. Site, cadastro e perfil precisam dizer a mesma coisa |
+| Perfil da Empresa no Google | Só para quem também atende presencialmente. Siga a skill `perfil-google` |
