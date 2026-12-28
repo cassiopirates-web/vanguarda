@@ -38,4 +38,4 @@ Este é um ponto de partida público para sites com Next.js, React, TypeScript e
 1. Rode `npm run dev`. Confira a entrada, a saída e o acesso ao painel com e sem sessão. Para a interface isolada, rode `npm run storybook`.
 2. Por história, verifique os critérios de aceite e atualize as tarefas. Rode `npm run lint`, `npx tsc --noEmit` e `npm run build`.
 3. Por sprint, teste a integração das histórias, procure regressões e confira a prévia.
-4. Antes de publicar, revise segurança e acessibilidade (WCAG 2.1 AA). Teste nas duas últimas versões dos navegadores modernos. As metas são LCP abaixo de 2,5 s, CLS abaixo de 0,1 e INP abaixo de 200 ms.
+4. Antes de publicar, siga `.agents/skills/deploy/SKILL.md` e revise segurança e acessibilidade (WCAG 2.1 AA). Teste nas duas últimas versões dos navegadores modernos. As metas são LCP abaixo de 2,5 s, CLS abaixo de 0,1 e INP abaixo de 200 ms.
