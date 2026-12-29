@@ -14,6 +14,7 @@ Percorra a lista antes de enviar qualquer mudança para produção. Pule o que o
 - [ ] **Build.** Rode o mesmo comando da Vercel, normalmente `npm run build`. Com outra opção, como `--webpack`, o teste não prova o que vai ao ar.
 - [ ] **Variáveis de ambiente.** Confirme na Vercel os nomes que o projeto usa. Com Supabase, são `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 - [ ] **Textos que mudaram.** Se um fato mudou, como preço ou forma de atendimento, procure a versão antiga com `git grep`. Confira as páginas, os dados estruturados, `public/llms.txt`, `docs/` e `.claude/agents/`.
+- [ ] **Busca.** Mudou título ou texto? Antes de publicar, registre o ponto de partida do Search Console (etapa 4 da skill `auditar-seo`) e meça de novo em 30 e 60 dias.
 - [ ] **Política de privacidade.** Ela precisa descrever tudo o que o site mede. A data é a do dia da publicação.
 - [ ] **Ícone.** Rode o `validar` da skill `favicon`.
 - [ ] **Medição e cookies.** Siga a seção abaixo.
@@ -31,6 +32,9 @@ Percorra a lista antes de enviar qualquer mudança para produção. Pule o que o
 1. Mostre a lista preenchida e o que vai ao ar. Espere o sim.
 2. Use o caminho do projeto: envio para a branch de produção ou a ferramenta `deploy_to_vercel`. Só um dos dois.
 3. Acompanhe até terminar. Se falhar, leia os logs com `get_deployment_build_logs`.
+4. O commit não apareceu nas publicações em um minuto? Um push na branch de produção pode não publicar, sem aviso. Confira com `gh api repos/<dono>/<repo>/deployments` ou `vercel ls <projeto>`.
+   Com o sim já dado, publique o mesmo commit, não a pasta local. Use `vercel api /v13/deployments -X POST --input pedido.json`. O `repoId` vem de `gh api repos/<dono>/<repo> --jq .id`. O id do projeto vem de `vercel project inspect <projeto>`. No Git Bash, use `MSYS_NO_PATHCONV=1`, senão dá "Endpoint must start with /". Confirme pelo texto novo no ar.
+   `{"name":"<projeto>","project":"<id>","target":"production","gitSource":{"type":"github","repoId":<repoId>,"ref":"<branch>","sha":"<commit>"}}`
 
 ## 3. Conferir no ar
 

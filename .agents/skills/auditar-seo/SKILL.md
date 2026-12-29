@@ -21,7 +21,7 @@ A skill lê e recomenda. Não altera o site, não publica e não manda mensagem 
 ## 2. Veja o que as IAs buscam e quem elas citam
 
 1. Escreva cerca de nove perguntas como um cliente falaria: a dor, o serviço, o serviço com a cidade, o preço, a comparação entre opções e o nome da pessoa. Mostre a lista antes de rodar.
-2. Salve como lista em `perguntas.json` e rode a partir da raiz do projeto:
+2. Salve como lista em `perguntas.json` e rode a partir da raiz do projeto (sem a skill copiada nele, chame os scripts pelo caminho desta base):
 
    ```powershell
    python -B .agents/skills/auditar-seo/scripts/buscas.py perguntas.json direcao/seo/dados --site exemplo.com.br --nome "Nome da Pessoa"
@@ -94,7 +94,7 @@ Entregue quatro listas curtas: vale fazer, achado novo, não faz sentido, o que 
 
 ## Fontes
 
-Conferidas em 29/12/2026. Os scripts foram testados nesse dia: o de página achou os mesmos 26 endereços do Screaming Frog em um site de duas páginas.
+Conferidas em 29/12/2026.
 
 - [Como a busca do ChatGPT ordena resultados](https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization): relevância, atualidade, intenção e localização. Não orienta donos de sites.
 - [Termos de uso da OpenAI](https://openai.com/policies/terms-of-use/)
